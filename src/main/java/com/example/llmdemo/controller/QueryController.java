@@ -5,6 +5,7 @@ import com.example.llmdemo.dto.QueryRequest;
 import com.example.llmdemo.dto.QueryResponse;
 import com.example.llmdemo.service.RepoIndexService;
 import com.example.llmdemo.service.RepoQueryService;
+import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -21,7 +22,7 @@ public class QueryController {
     }
 
     @PostMapping
-    public ResponseEntity<?> query(@RequestBody QueryRequest request) {
+    public ResponseEntity<?> query(@Valid @RequestBody QueryRequest request) {
         if (request.repoName() != null && !request.repoName().isBlank()
                 && !repoIndexService.exists(request.repoName())) {
             return ResponseEntity.status(404)

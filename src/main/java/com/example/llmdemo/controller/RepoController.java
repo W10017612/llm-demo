@@ -6,6 +6,7 @@ import com.example.llmdemo.dto.RepoListResponse;
 import com.example.llmdemo.dto.RepoRegisterRequest;
 import com.example.llmdemo.dto.RepoRegisterResponse;
 import com.example.llmdemo.service.RepoIndexService;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -23,7 +24,7 @@ public class RepoController {
     }
 
     @PostMapping
-    public ResponseEntity<?> register(@RequestBody RepoRegisterRequest request) {
+    public ResponseEntity<?> register(@Valid @RequestBody RepoRegisterRequest request) {
         try {
             RepoInfo repoInfo = repoIndexService.register(
                 request.repoName(),
