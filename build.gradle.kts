@@ -30,6 +30,7 @@ dependencies {
     implementation("org.springframework.ai:spring-ai-starter-model-openai")
     implementation("org.springframework.ai:spring-ai-advisors-vector-store")
     implementation("com.fasterxml.jackson.core:jackson-databind")
+    implementation("me.paulschwarz:springboot4-dotenv:5.1.0")
     testImplementation("org.springframework.boot:spring-boot-starter-test")
 }
 

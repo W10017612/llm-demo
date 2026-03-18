@@ -15,4 +15,4 @@ app:
     persist-path: ./data/vector-store.json
   search:
     top-k: 5
-    similarity-threshold: 0.7
+    similarity-threshold: 0.3
