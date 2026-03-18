@@ -1,6 +1,6 @@
 package com.example.llmdemo.service;
 
-import com.fasterxml.jackson.databind.JsonNode;
+import tools.jackson.databind.JsonNode;
 import org.springframework.ai.document.Document;
 import org.springframework.stereotype.Component;
 
@@ -24,10 +24,8 @@ public class OpenApiDocumentParser {
         }
 
         List<Document> documents = new ArrayList<>();
-        Iterator<Map.Entry<String, JsonNode>> pathEntries = paths.fields();
 
-        while (pathEntries.hasNext()) {
-            Map.Entry<String, JsonNode> pathEntry = pathEntries.next();
+        for (Map.Entry<String, JsonNode> pathEntry : paths.properties()) {
             String path = pathEntry.getKey();
             JsonNode methods = pathEntry.getValue();
 

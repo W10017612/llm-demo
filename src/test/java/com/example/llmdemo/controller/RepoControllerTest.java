@@ -44,19 +44,23 @@ class RepoControllerTest {
         when(repoIndexService.register(eq("test-repo"), eq("Test"), eq("team-a"), any()))
             .thenReturn(new RepoInfo("test-repo", "Test", "team-a", List.of("doc-1"), 1));
 
+        String openApiJson = objectMapper.writeValueAsString(
+            objectMapper.createObjectNode()
+                .put("openapi", "3.0.0")
+                .set("paths", objectMapper.createObjectNode()
+                    .set("/test", objectMapper.createObjectNode()
+                        .set("get", objectMapper.createObjectNode().put("summary", "Test")))));
+
+        String requestBody = objectMapper.writeValueAsString(
+            objectMapper.createObjectNode()
+                .put("repoName", "test-repo")
+                .put("description", "Test")
+                .put("team", "team-a")
+                .put("openApiJson", openApiJson));
+
         mockMvc.perform(post("/api/repos")
                 .contentType(MediaType.APPLICATION_JSON)
-                .content("""
-                    {
-                      "repoName": "test-repo",
-                      "description": "Test",
-                      "team": "team-a",
-                      "openApiJson": {
-                        "openapi": "3.0.0",
-                        "paths": { "/test": { "get": { "summary": "Test" } } }
-                      }
-                    }
-                    """))
+                .content(requestBody))
             .andExpect(status().isCreated())
             .andExpect(jsonPath("$.repoName").value("test-repo"))
             .andExpect(jsonPath("$.documentCount").value(1));

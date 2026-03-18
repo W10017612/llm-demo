@@ -2,7 +2,7 @@ export interface RepoRegisterRequest {
   repoName: string;
   description: string;
   team: string;
-  openApiJson: unknown;
+  openApiJson: string;
 }
 
 export interface RepoRegisterResponse {

@@ -52,9 +52,8 @@ export function RepoRegisterDialog({ open, onOpenChange, onRegister }: RepoRegis
     e.preventDefault()
     if (!repoName.trim() || !description.trim() || !team.trim() || !jsonText.trim()) return
 
-    let parsed: unknown
     try {
-      parsed = JSON.parse(jsonText)
+      JSON.parse(jsonText) // validate
     } catch {
       toast.error('OpenAPI JSON이 유효하지 않습니다.')
       return
@@ -66,7 +65,7 @@ export function RepoRegisterDialog({ open, onOpenChange, onRegister }: RepoRegis
         repoName: repoName.trim(),
         description: description.trim(),
         team: team.trim(),
-        openApiJson: parsed,
+        openApiJson: jsonText.trim(),
       })
       reset()
       onOpenChange(false)
